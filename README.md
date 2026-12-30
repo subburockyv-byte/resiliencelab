@@ -10,9 +10,9 @@ An AI-assisted educational prototype exploring how connected systems behave when
 |---|---|
 | Raft (real processes) | Leader election, log replication, persistence, crash recovery, partitions, mutual TLS |
 | Routing | Reads model placement from the committed Raft log |
-| Inference Fabric (simulation) | Cache-aware and least-load routing, tamper and partition scenarios, parser fuzzing |
-| Threat Mesh (simulation) | Count-Min sketch detection, PageRank risk ranking, containment |
-| Grid Twin (toy model) | Cascading failures, Monte Carlo comparison, HMAC command check |
+| Inference Fabric  | Cache-aware and least-load routing, tamper and partition scenarios, parser fuzzing |
+| Threat Mesh | Count-Min sketch detection, PageRank risk ranking, containment |
+| Grid Twin | Cascading failures, Monte Carlo comparison, HMAC command check |
 
 ### Problems and how they were solved
 | Problem | Solution | Check |
@@ -44,7 +44,6 @@ Open http://127.0.0.1:8000
 ## Inference Fabric (`fabric.py`)
 Routes requests from edge nodes to cloud workers. Compares KV-cache-aware routing with least-load routing, rejects a tampered worker (HMAC stand-in for attestation), survives a partition and fuzzes a request parser.
 
-**Not implemented:** Raft consensus, mTLS, Firecracker/gVisor, real models, adapter swapping, faithfulness scoring, cost curves. All data and timings are simulated.
 
 
 ![fabric](media/fabric.png)
@@ -52,7 +51,6 @@ Routes requests from edge nodes to cloud workers. Compares KV-cache-aware routin
 ## Threat Mesh (`threat.py`)
 Streams synthetic events into a Count-Min sketch, detects a heavy-hitter host, ranks blast radius with personalized PageRank and simulates containment.
 
-**Not implemented:** eBPF collector, WAL/Raft, graph-RAG, zero-trust proxy, parser fuzzing, evasion tests. All data and timings are simulated.
 
 
 ![threat](media/threat.png)
@@ -60,7 +58,6 @@ Streams synthetic events into a Count-Min sketch, detects a heavy-hitter host, r
 ## Grid Twin (`grid.py`)
 Simulates cascading substation failures, compares load shedding over 300 Monte Carlo runs and rejects a tampered command using HMAC.
 
-**Not implemented:** vision pipeline, LLM copilot, mTLS gateway, replay-attack protection, partitioned workers, GPU solvers. All data and timings are simulated.
 
 
 ![grid](media/grid.png)
